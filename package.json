@@ -1,0 +1,14 @@
+{
+  "name": "consolecheat-psn-free",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hybrid PlayStation Store free-item finder for consolecheat.com (NPSSO backend + browser userscript checkout).",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/unit.mjs",
+    "test:e2e": "node test/e2e.mjs"
+  }
+}
