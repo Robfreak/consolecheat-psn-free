@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,14 +28,27 @@
         try {
           var raw = localStorage.getItem("consolecheat-psn-free-v1");
           var theme = "dark";
-          var lang = "de";
+          var supported = ["en","de","fr","es","pt","it","nl","pl","sv","da","no","fi","cs","sk","hu","ro","bg","hr","el","tr","ru","uk","ar","he","ja","ko","zh","zh-Hant","th","id","ms","vi"];
+          function detect(tags) {
+            for (var i = 0; i < tags.length; i++) {
+              var lower = String(tags[i] || "").toLowerCase();
+              if (lower === "zh-tw" || lower === "zh-hk" || lower === "zh-hant" || lower.indexOf("zh-hant") === 0) return "zh-Hant";
+              if (lower.indexOf("zh") === 0) return "zh";
+              if (lower === "nb" || lower === "nn" || lower.indexOf("no") === 0) return "no";
+              var base = lower.split("-")[0];
+              if (supported.indexOf(base) !== -1) return base;
+            }
+            return "en";
+          }
+          var lang = detect(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
           if (raw) {
             var prefs = JSON.parse(raw);
             if (prefs && (prefs.theme === "light" || prefs.theme === "dark" || prefs.theme === "blue")) theme = prefs.theme;
-            if (prefs && (prefs.lang === "de" || prefs.lang === "en")) lang = prefs.lang;
+            if (prefs && supported.indexOf(prefs.lang) !== -1) lang = prefs.lang;
           }
           document.documentElement.dataset.theme = theme;
           document.documentElement.lang = lang;
+          document.documentElement.dir = (lang === "ar" || lang === "he") ? "rtl" : "ltr";
           document.documentElement.style.colorScheme = theme === "light" ? "light" : "dark";
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", theme === "light" ? "#f7f4ee" : theme === "blue" ? "#050a14" : "#07090e");
@@ -69,7 +82,37 @@
               <label class="sr-only" for="lang" data-i18n="language">Sprache</label>
               <select id="lang" class="h-11 w-28 rounded-lg border border-line bg-surface px-2 text-sm text-fg sm:w-36">
                 <option value="en">English</option>
-                <option value="de" selected>Deutsch</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+                <option value="es">Español</option>
+                <option value="pt">Português</option>
+                <option value="it">Italiano</option>
+                <option value="nl">Nederlands</option>
+                <option value="pl">Polski</option>
+                <option value="sv">Svenska</option>
+                <option value="da">Dansk</option>
+                <option value="no">Norsk</option>
+                <option value="fi">Suomi</option>
+                <option value="cs">Čeština</option>
+                <option value="sk">Slovenčina</option>
+                <option value="hu">Magyar</option>
+                <option value="ro">Română</option>
+                <option value="bg">Български</option>
+                <option value="hr">Hrvatski</option>
+                <option value="el">Ελληνικά</option>
+                <option value="tr">Türkçe</option>
+                <option value="ru">Русский</option>
+                <option value="uk">Українська</option>
+                <option value="ar">العربية</option>
+                <option value="he">עברית</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="zh">中文</option>
+                <option value="zh-Hant">繁體中文</option>
+                <option value="th">ไทย</option>
+                <option value="id">Bahasa Indonesia</option>
+                <option value="ms">Bahasa Melayu</option>
+                <option value="vi">Tiếng Việt</option>
               </select>
               <div class="relative" id="theme-root">
                 <button type="button" id="theme-toggle" aria-expanded="false" aria-haspopup="menu" aria-controls="theme-menu" class="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-medium text-fg">
@@ -132,8 +175,12 @@
                 <h2 id="results-heading" class="font-display text-2xl font-semibold tracking-tight" data-i18n="resultsTitle">Fehlende Gratis-Artikel</h2>
                 <p id="results-meta" class="meta mt-2 text-muted"></p>
               </div>
-              <button type="button" id="copy-all-btn" class="btn btn-primary cta opt inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg" data-i18n="copyAllBtn">Alle Store-Links kopieren</button>
+              <div class="results-actions">
+                <button type="button" id="cart-all-btn" class="btn btn-primary cta opt inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg" data-i18n="cartAllBtn">Alle automatisch in den Warenkorb</button>
+                <button type="button" id="copy-all-btn" class="btn opt inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-medium text-fg" data-i18n="copyAllBtn">Alle Store-Links kopieren</button>
+              </div>
             </div>
+            <p id="cart-note" class="mt-3 text-sm leading-relaxed text-muted" data-i18n="cartNote">Das Userscript <strong>psn-free-checkout</strong> muss installiert sein: <a href="https://raw.githubusercontent.com/Robfreak/psn-free-checkout/main/psn-free-checkout.user.js" target="_blank" rel="noopener noreferrer">Userscript installieren ↗</a>. Es legt die Artikel in 10er-Paketen in den Warenkorb und schließt nur kostenlose Artikel (0 €) ab.</p>
             <p id="copy-status" class="status" role="status" aria-live="polite"></p>
             <div id="results-groups" class="results-groups"></div>
           </section>
@@ -149,13 +196,7 @@
           </section>
 
           <section class="mt-14 scroll-mt-28" aria-labelledby="tools-heading">
-            <h2 id="tools-heading" class="font-display text-2xl font-semibold tracking-tight" data-i18n="toolsHeading">Weitere Werkzeuge</h2>
-            <nav class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Werkzeuge" data-i18n-aria="navTools">
-              <a href="https://avatar.consolecheat.com/" class="text-steel underline-offset-4 hover:underline">Avatar Adder</a>
-              <a href="https://free.consolecheat.com/" class="text-steel underline-offset-4 hover:underline">Free PS Games</a>
-              <a href="https://title-id-finder.consolecheat.com/" class="text-steel underline-offset-4 hover:underline">Title ID Finder</a>
-            </nav>
-            <nav class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm" id="tools-nav" aria-labelledby="tools-heading"></nav>
+            <p id="tools-heading" class="text-sm leading-relaxed text-muted"><a href="https://consolecheat.com" class="text-steel underline-offset-4 hover:underline" data-i18n="moreTools">Weitere Tools findest du auf consolecheat.com</a></p>
           </section>
         </main>
 

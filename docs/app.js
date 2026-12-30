@@ -1,203 +1,36 @@
+import { LANGUAGE_OPTIONS, RTL_LANGS, STRINGS } from "./i18n.js";
 const STORAGE_KEY = "consolecheat-psn-free-v1";
 const API_ENDPOINT = "/api/free-items";
 
-const TOOL_LINKS = [
-  { href: "https://robfreak.github.io/consolecheat-ex1/", de: "Title-ID-Finder", en: "Title-ID-Finder" },
-  { href: "https://robfreak.github.io/consolecheat-ex2/", de: "PS-Plus-Archiv", en: "PS Plus archive" },
-  { href: "https://robfreak.github.io/consolecheat-ex3/", de: "Controller-Tester", en: "Controller tester" },
-  { href: "https://robfreak.github.io/consolecheat-ex4/", de: "Save-Info-Leser", en: "Save info reader" },
-  { href: "https://robfreak.github.io/consolecheat-ex5/", de: "Fehlercode-Nachschlager", en: "Error code lookup" },
-  { href: "https://robfreak.github.io/consolecheat-ex6/", de: "Spiele-Merkliste", en: "Spiele-Merkliste" },
-  { href: "https://robfreak.github.io/consolecheat-ex7/", de: "Bildschirm-Test", en: "Screen test" },
-  { href: "https://robfreak.github.io/consolecheat-ex8/", de: "Download-Zeit-Rechner", en: "Download time calculator" },
-  { href: "https://robfreak.github.io/consolecheat-ex9/", de: "Tastenbelegung", en: "Button layout" },
-  { href: "https://robfreak.github.io/consolecheat-ex10/", de: "HDR/Helligkeit", en: "HDR / brightness" },
-  { href: "https://robfreak.github.io/consolecheat-ex11/", de: "Audio-Kanal-Test", en: "Audio channel test" },
-  { href: "https://robfreak.github.io/consolecheat-ex12/", de: "USB-Stick-Checkliste", en: "USB stick checklist" },
-  { href: "https://robfreak.github.io/consolecheat-ex13/", de: "Combo-Trainer", en: "Combo trainer" },
-  { href: "https://robfreak.github.io/consolecheat-ex14/", de: "Sprite-Animator", en: "Sprite animator" },
-  { href: "https://robfreak.github.io/consolecheat-ex15/", de: "Chiptune-Sequencer", en: "Chiptune sequencer" },
-  { href: "https://robfreak.github.io/consolecheat-ex16/", de: "Retro-Sound-Effekt-Generator", en: "Retro sound effect generator" },
-  { href: "https://robfreak.github.io/consolecheat-ex17/", de: "Button-Mash-Battle", en: "Button mash battle" },
-  { href: "https://robfreak.github.io/consolecheat-ex18/", de: "Gaming-Bingo", en: "Gaming bingo" },
-  { href: "https://robfreak.github.io/consolecheat-ex19/", de: "Retro-Banner-Generator", en: "Retro banner generator" },
-  { href: "https://robfreak.github.io/consolecheat-ex20/", de: "Backlog-Roulette", en: "Backlog roulette" },
-  { href: "https://robfreak.github.io/consolecheat-ex21/", de: "Input-Overlay für Streams", en: "Input overlay for streams" },
-  { href: "https://robfreak.github.io/consolecheat-ex22/", de: "Pixel-Rätsel (Nonogramm)", en: "Pixel puzzle (nonogram)" },
-  { href: "https://robfreak.github.io/consolecheat-ex23/", de: "Spieleabend-Würfel & Teams", en: "Game night dice & teams" },
-  { href: "https://robfreak.github.io/consolecheat-ex24/", de: "Mini-Level-Editor", en: "Mini level editor" },
-  { href: "https://robfreak.github.io/consolecheat-ex25/", de: "Trophäen-Datenbank", en: "Trophy database" },
-  { href: "https://robfreak.github.io/consolecheat-ex26/", de: "Rumble-Studio", en: "Rumble studio" },
-  { href: "https://robfreak.github.io/consolecheat-ex27/", de: "Retro-Fotobox", en: "Retro photo booth" },
-  { href: "https://robfreak.github.io/consolecheat-ex28/", de: "Couch-Quizshow", en: "Couch quiz show" },
-  { href: "https://robfreak.github.io/consolecheat-ex29/", de: "Pixel-Snake-Arena", en: "Pixel snake arena" },
-  { href: "https://robfreak.github.io/consolecheat-ex30/", de: "Spiele-Tagebuch", en: "Gaming diary" },
-  { href: "https://robfreak.github.io/consolecheat-ex31/", de: "Speedrun-Split-Timer", en: "Speedrun split timer" },
-  { href: "https://robfreak.github.io/consolecheat-ex32/", de: "Tier-List-Maker", en: "Tier list maker" },
-  { href: "https://robfreak.github.io/consolecheat-ex33/", de: "Couch-Turnier-Bracket", en: "Couch tournament bracket" },
-];
+const SUPPORTED = new Set(LANGUAGE_OPTIONS.map((item) => item.id));
 
-const STRINGS = {
-  "de": {
-    "pageTitle": "PSN Gratis-Artikel-Finder — consolecheat",
-    "eyebrow": "PSN-Werkzeuge · im Browser",
-    "title": "PSN Gratis-Artikel-Finder",
-    "lede": "Listet alle kostenlosen Avatare, Designs und Gratis-Spiele deiner PlayStation-Region auf, die dein Account noch nicht besitzt — bereit für den automatischen Warenkorb-Abschluss per Browser-Script.",
-    "pillFree": "100 % kostenlos",
-    "pillNoStore": "Kein Token-Speicher",
-    "pillUnofficial": "Inoffiziell · Nicht von Sony",
-    "warnTitle": "Wichtiger Sicherheitshinweis vor der Nutzung",
-    "warnLogin": "<strong>NPSSO ist ein Account-Login-Token:</strong> Er verhält sich wie ein Passwort für deinen PlayStation-Account. Teile ihn niemals öffentlich.",
-    "warnTos": "<strong>Sperr-Risiko (Sony-Nutzungsbedingungen):</strong> Automatisiertes Abfragen oder Claimen von Store-Artikeln kann gegen Sonys Nutzungsbedingungen verstoßen und zu einer Account-Sperre führen.",
-    "warnThrowaway": "<strong>Empfehlung:</strong> Nutze nach Möglichkeit einen Zweit- oder Wegwerf-Account.",
-    "warnTransient": "<strong>Keine Speicherung:</strong> Dein NPSSO wird einmalig per HTTPS an unser Backend (<code>/api/free-items</code>) gesendet, sofort im Arbeitsspeicher für diese eine Abfrage genutzt und danach verworfen — keine Datenbank, keine Logs.",
-    "formTitle": "NPSSO eingeben",
-    "getNpssoLink": "NPSSO bei Sony abrufen ↗",
-    "npssoHint": "Auf playstation.com einloggen, dann den Link oben öffnen und die 64 Zeichen zwischen den Anführungszeichen hinter <code>\"npsso\":</code> kopieren.",
-    "npssoLabel": "NPSSO-Token",
-    "npssoPlaceholder": "64-stelligen NPSSO-Token einfügen…",
-    "showToken": "Anzeigen",
-    "hideToken": "Verbergen",
-    "submitBtn": "Gratis-Artikel finden",
-    "loadingBtn": "Suche läuft…",
-    "clearBtn": "Leeren",
-    "resultsTitle": "Fehlende Gratis-Artikel",
-    "copyAllBtn": "Alle Store-Links kopieren",
-    "stepsTitle": "Nächster Schritt: Abschluss in 10er-Paketen",
-    "stepsIntro": "Der PlayStation Store erlaubt höchstens 10 Artikel gleichzeitig im Warenkorb und blockiert reine Server-Checkouts. Deshalb läuft der Abschluss direkt in deinem Browser:",
-    "step1": "Installiere das Userscript <strong>psn-free-checkout</strong> in Tampermonkey: <a href=\"https://github.com/Robfreak/psn-free-checkout\" target=\"_blank\" rel=\"noopener noreferrer\">Robfreak/psn-free-checkout ↗</a>",
-    "step2": "Öffne die gefundenen Store-Links (oder kopiere sie mit „Alle Store-Links kopieren“) und lege bis zu 10 kostenlose Artikel in den Warenkorb.",
-    "step3": "Das Userscript prüft, dass jeder Artikel 0,00 € kostet, bestätigt den Hinweis und schließt den Warenkorb automatisch ab — danach geht es mit den nächsten 10 weiter.",
-    "resetPrefsBtn": "Einstellungen zurücksetzen",
-    "toolsHeading": "Weitere Werkzeuge",
-    "footerNote": "100 % kostenlos · Inoffizielles Werkzeug · Nicht von Sony Interactive Entertainment.",
-    "privacyLink": "Datenschutz",
-    "imprintLink": "Impressum",
-    "themeToLight": "Hell",
-    "themeToDark": "Dunkel",
-    "langOther": "EN",
-    "groupAvatar": "Avatare",
-    "groupTheme": "Designs",
-    "groupGame": "Gratis-Spiele",
-    "groupOther": "Weitere",
-    "openStore": "Im PlayStation Store öffnen ↗",
-    "statusEmpty": "Bitte zuerst einen NPSSO-Token einfügen.",
-    "statusLoading": "Frage PlayStation Store und Account-Inhalte ab… (dauert ca. 10–15 Sekunden)",
-    "statusDone": "Fertig: {count} fehlende Gratis-Artikel gefunden.",
-    "statusAllOwned": "Dein Account besitzt bereits alle gefundenen Gratis-Artikel dieser Region.",
-    "statusPreviewNoApi": "Vorschau-Modus: Der API-Endpunkt /api/free-items ist hier (GitHub Pages) noch nicht aktiv. Bitte zuerst über Vercel deployen (siehe README).",
-    "statusInvalidNpsso": "NPSSO ungültig oder abgelaufen. Bitte auf playstation.com neu einloggen und einen frischen NPSSO abrufen.",
-    "statusRateLimit": "PlayStation-API-Limit (HTTP 429) erreicht. Bitte kurz warten und erneut versuchen.",
-    "statusNoRegionItems": "Für diese Region wurden im Katalog keine Gratis-Artikel gefunden.",
-    "statusGenericError": "Abfrage fehlgeschlagen ({detail}).",
-    "statusCopied": "{count} Store-Links in die Zwischenablage kopiert.",
-    "statusCopyFail": "Kopieren fehlgeschlagen — bitte manuell markieren.",
-    "statusResetOk": "Einstellungen (consolecheat-psn-free-v1) wurden aus diesem Browser entfernt.",
-    "metaLine": "Account: {onlineId} · Region: {region} ({locale}) · {count} fehlende Gratis-Artikel",
-    "language": "Sprache",
-    "navHome": "Alle Tools",
-    "navTools": "Werkzeuge",
-    "navLabel": "Navigation",
-    "stepsNav": "Nächster Schritt",
-    "themeDark": "Dunkel",
-    "themeLight": "Hell",
-    "themeBlue": "Blau",
-    "claimFree": "Komplett kostenlos. Auf dieser Seite kostet nichts Geld.",
-    "claimPrivate": "Dein NPSSO wird nur vorübergehend verarbeitet und nicht gespeichert.",
-    "tokenNote": "Der NPSSO-Token wird nur für diese Abfrage <strong>vorübergehend</strong> verarbeitet, nicht gespeichert und danach verworfen. Deine Sprache und dein Design liegen lokal unter <code>consolecheat-psn-free-v1</code>.",
-    "footerFree": "Komplett kostenlos. Auf dieser Seite kostet nichts Geld.",
-    "footerPrivate": "Keine sensiblen Daten werden gespeichert. Der NPSSO-Token wird nur für die Abfrage verwendet und danach verworfen.",
-    "footerSony": "Bezahlt wird bei PSN. Diese Seite ist nicht Sony.",
-    "agbLink": "AGB",
-    "tosLink": "Nutzungsbedingungen",
-    "legalLabel": "Rechtliches",
-    "impressumLink": "Impressum"
-  },
-  "en": {
-    "pageTitle": "PSN Free-Item Finder — consolecheat",
-    "eyebrow": "PSN tools · in the browser",
-    "title": "PSN Free-Item Finder",
-    "lede": "Lists all free avatars, themes, and free games in your PlayStation region that your account does not own yet — ready for automated cart checkout via userscript.",
-    "pillFree": "100% free",
-    "pillNoStore": "No token storage",
-    "pillUnofficial": "Unofficial · Not affiliated with Sony",
-    "warnTitle": "Important safety warning before use",
-    "warnLogin": "<strong>NPSSO is an account login token:</strong> It acts like a password for your PlayStation account. Never share it publicly.",
-    "warnTos": "<strong>Account ban risk (Sony ToS):</strong> Automated querying or claiming of store items may violate Sony's Terms of Service and risk an account ban.",
-    "warnThrowaway": "<strong>Recommendation:</strong> Use a secondary or throwaway account whenever possible.",
-    "warnTransient": "<strong>No storage:</strong> Your NPSSO is sent once over HTTPS to our backend (<code>/api/free-items</code>), used immediately in memory for this single lookup, and discarded — no database, no logs.",
-    "formTitle": "Enter NPSSO",
-    "getNpssoLink": "Get NPSSO from Sony ↗",
-    "npssoHint": "Sign in on playstation.com, open the link above, and copy the 64 characters inside quotes after <code>\"npsso\":</code>.",
-    "npssoLabel": "NPSSO token",
-    "npssoPlaceholder": "Paste 64-character NPSSO token…",
-    "showToken": "Show",
-    "hideToken": "Hide",
-    "submitBtn": "Find free items",
-    "loadingBtn": "Searching…",
-    "clearBtn": "Clear",
-    "resultsTitle": "Unowned free items",
-    "copyAllBtn": "Copy all store links",
-    "stepsTitle": "Next step: check out in batches of 10",
-    "stepsIntro": "PlayStation Store allows at most 10 items in the cart at once and blocks server-only checkouts. Complete the checkout directly in your browser:",
-    "step1": "Install the <strong>psn-free-checkout</strong> userscript in Tampermonkey: <a href=\"https://github.com/Robfreak/psn-free-checkout\" target=\"_blank\" rel=\"noopener noreferrer\">Robfreak/psn-free-checkout ↗</a>",
-    "step2": "Open the store links below (or copy them with \"Copy all store links\") and add up to 10 free items to your cart.",
-    "step3": "The userscript verifies every item costs 0.00, confirms the consent checkbox, and completes checkout automatically — then repeat for the next 10.",
-    "resetPrefsBtn": "Reset preferences",
-    "toolsHeading": "More tools",
-    "footerNote": "100% free · Unofficial tool · Not affiliated with Sony Interactive Entertainment.",
-    "privacyLink": "Privacy",
-    "imprintLink": "Imprint",
-    "themeToLight": "Light",
-    "themeToDark": "Dark",
-    "langOther": "DE",
-    "groupAvatar": "Avatars",
-    "groupTheme": "Themes",
-    "groupGame": "Free Games",
-    "groupOther": "Other",
-    "openStore": "Open in PlayStation Store ↗",
-    "statusEmpty": "Please paste an NPSSO token first.",
-    "statusLoading": "Querying PlayStation Store and owned items… (takes ~10–15 seconds)",
-    "statusDone": "Done: found {count} unowned free items.",
-    "statusAllOwned": "Your account already owns all discovered free items in this region.",
-    "statusPreviewNoApi": "Preview mode: /api/free-items is not active on GitHub Pages. Deploy this repo to Vercel to enable live lookups (see README).",
-    "statusInvalidNpsso": "Invalid or expired NPSSO token. Sign in on playstation.com and fetch a fresh NPSSO.",
-    "statusRateLimit": "PlayStation API rate limit (HTTP 429) reached. Please wait a moment and try again.",
-    "statusNoRegionItems": "No free items were found in the PlayStation Store catalog for this region.",
-    "statusGenericError": "Lookup failed ({detail}).",
-    "statusCopied": "Copied {count} store links to clipboard.",
-    "statusCopyFail": "Copy failed — please copy manually.",
-    "statusResetOk": "Preferences (consolecheat-psn-free-v1) were removed from this browser.",
-    "metaLine": "Account: {onlineId} · Region: {region} ({locale}) · {count} unowned free items",
-    "language": "Language",
-    "navHome": "All tools",
-    "navTools": "Tools",
-    "navLabel": "Navigation",
-    "stepsNav": "Next step",
-    "themeDark": "Dark",
-    "themeLight": "Light",
-    "themeBlue": "Blue",
-    "claimFree": "Completely free. Nothing on this page costs money.",
-    "claimPrivate": "Your NPSSO is processed only temporarily and is not stored.",
-    "tokenNote": "Your NPSSO token is processed only <strong>temporarily</strong> for this lookup, is not stored, and is discarded afterwards. Your language and appearance are stored locally under <code>consolecheat-psn-free-v1</code>.",
-    "footerFree": "Completely free. Nothing on this page costs money.",
-    "footerPrivate": "No sensitive data is stored. The NPSSO token is used only for the lookup and then discarded.",
-    "footerSony": "Payment is made with PSN. This site is not Sony.",
-    "agbLink": "Terms of use",
-    "tosLink": "Terms",
-    "legalLabel": "Legal",
-    "impressumLink": "Legal notice"
+function detectLang(tags) {
+  for (const tag of tags) {
+    const lower = String(tag || "").toLowerCase();
+    if (lower === "zh-tw" || lower === "zh-hk" || lower === "zh-hant" || lower.startsWith("zh-hant")) return "zh-Hant";
+    if (lower.startsWith("zh")) return "zh";
+    if (lower === "nb" || lower === "nn" || lower.startsWith("no")) return "no";
+    const base = lower.split("-")[0] || "";
+    if (SUPPORTED.has(base)) return base;
   }
-};
+  return "en";
+}
+
+function initialLang() {
+  const current = document.documentElement.lang;
+  if (SUPPORTED.has(current)) return current;
+  const tags = navigator.languages && navigator.languages.length ? [...navigator.languages] : [navigator.language || "en"];
+  return detectLang(tags);
+}
 
 let state = {
-  lang: document.documentElement.lang === "en" ? "en" : "de",
+  lang: initialLang(),
   theme: ["dark", "light", "blue"].includes(document.documentElement.dataset.theme) ? document.documentElement.dataset.theme : "dark",
   lastResult: null,
 };
 
 function t(key, vars = {}) {
-  let str = STRINGS[state.lang][key] || STRINGS.de[key] || key;
+  let str = (STRINGS[state.lang] && STRINGS[state.lang][key]) || STRINGS.en[key] || key;
   for (const [k, v] of Object.entries(vars)) {
     str = str.replaceAll(`{${k}}`, String(v));
   }
@@ -268,22 +101,11 @@ function applyTheme(theme) {
   }
 }
 
-function renderToolsFooter() {
-  const nav = document.getElementById("tools-nav");
-  if (!nav) return;
-  nav.replaceChildren();
-  for (const tool of TOOL_LINKS) {
-    const a = document.createElement("a");
-    a.href = tool.href;
-    a.className = "text-steel underline-offset-4 hover:underline";
-    a.textContent = tool[state.lang];
-    nav.appendChild(a);
-  }
-}
-
 function applyLanguage(lang) {
+  if (!SUPPORTED.has(lang)) lang = "en";
   state.lang = lang;
   document.documentElement.lang = lang;
+  document.documentElement.dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
   document.title = t("pageTitle");
 
   const htmlKeys = new Set([
@@ -294,6 +116,7 @@ function applyLanguage(lang) {
     "npssoHint",
     "step1",
     "tokenNote",
+    "cartNote",
   ]);
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -324,7 +147,6 @@ function applyLanguage(lang) {
     visBtn.textContent = input.type === "text" ? t("hideToken") : t("showToken");
   }
 
-  renderToolsFooter();
   if (state.lastResult) renderResults(state.lastResult);
 }
 
@@ -360,6 +182,8 @@ function renderResults(data) {
   container.textContent = "";
   const items = Array.isArray(data.items) ? data.items : [];
   copyBtn.disabled = items.length === 0;
+  const cartBtn = document.getElementById("cart-all-btn");
+  if (cartBtn) cartBtn.disabled = items.length === 0;
 
   if (items.length === 0) {
     const p = document.createElement("p");
@@ -495,6 +319,62 @@ async function handleSubmit(event) {
   }
 }
 
+
+const HANDOFF_PREFIX = "cc-psfree=";
+const HANDOFF_CHUNK_LIMIT = 6000;
+const INSTALL_URL = "https://raw.githubusercontent.com/Robfreak/psn-free-checkout/main/psn-free-checkout.user.js";
+
+function base64UrlEncode(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function storeLocale(data) {
+  const locale = String(data?.locale || "").trim().replace("_", "-").toLowerCase();
+  return /^[a-z]{2}-[a-z]{2}$/.test(locale) ? locale : "en-us";
+}
+
+function buildHandoffUrl(data) {
+  const locale = storeLocale(data);
+  const items = (Array.isArray(data?.items) ? data.items : [])
+    .filter((item) => item && typeof item.productId === "string" && item.productId.trim())
+    .map((item) => ({
+      productId: item.productId.trim(),
+      name: typeof item.name === "string" ? item.name.slice(0, 120) : "",
+      storeUrl: typeof item.storeUrl === "string" ? item.storeUrl : "",
+    }));
+  const payload = {
+    v: 1,
+    locale,
+    region: typeof data?.region === "string" ? data.region : "",
+    items,
+  };
+  const encoded = base64UrlEncode(JSON.stringify(payload));
+  const base = `https://store.playstation.com/${locale}/pages/latest`;
+  if (encoded.length <= HANDOFF_CHUNK_LIMIT) {
+    return { url: `${base}#${HANDOFF_PREFIX}${encoded}`, count: items.length, chunks: 1 };
+  }
+  const id = Math.random().toString(36).slice(2, 10);
+  const size = HANDOFF_CHUNK_LIMIT;
+  const total = Math.ceil(encoded.length / size);
+  const parts = [];
+  for (let i = 0; i < total; i++) {
+    parts.push(`${HANDOFF_PREFIX}${id}.${i + 1}.${total}.${encoded.slice(i * size, (i + 1) * size)}`);
+  }
+  return { url: `${base}#${parts.join("&")}`, count: items.length, chunks: total };
+}
+
+function handleCartAll() {
+  const data = state.lastResult;
+  const items = data?.items || [];
+  if (!items.length) return;
+  const handoff = buildHandoffUrl(data);
+  window.open(handoff.url, "_blank", "noopener,noreferrer");
+  setStatus("copy-status", t("cartOpened", { count: handoff.count }), "ok");
+}
+
 async function handleCopyAll() {
   const items = state.lastResult?.items || [];
   if (items.length === 0) return;
@@ -513,7 +393,7 @@ function init() {
 
   document.getElementById("lang")?.addEventListener("change", (e) => {
     const next = e.currentTarget.value;
-    if (next !== "de" && next !== "en") return;
+    if (!SUPPORTED.has(next)) return;
     applyLanguage(next);
     savePrefs();
   });
@@ -574,6 +454,7 @@ function init() {
 
   document.getElementById("lookup-form")?.addEventListener("submit", handleSubmit);
   document.getElementById("copy-all-btn")?.addEventListener("click", handleCopyAll);
+  document.getElementById("cart-all-btn")?.addEventListener("click", handleCartAll);
 
   document.getElementById("reset-prefs-btn")?.addEventListener("click", () => {
     try {
@@ -582,7 +463,8 @@ function init() {
       // Ignore
     }
     applyTheme("dark");
-    applyLanguage("de");
+    const tags = navigator.languages && navigator.languages.length ? [...navigator.languages] : [navigator.language || "en"];
+    applyLanguage(detectLang(tags));
     setStatus("prefs-status", t("statusResetOk"), "ok");
   });
 

@@ -153,3 +153,10 @@ code {
 }
 
 .hint { color: var(--color-muted); }
+
+.results-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+#cart-note a { color: var(--color-steel, inherit); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 639px) {
+  .results-actions { width: 100%; }
+  .results-actions .btn { width: 100%; }
+}
