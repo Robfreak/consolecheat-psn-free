@@ -366,11 +366,24 @@ function buildHandoffUrl(data) {
   return { url: `${base}#${parts.join("&")}`, count: items.length, chunks: total };
 }
 
+function publishHandoff(url) {
+  try {
+    const hash = new URL(url).hash.replace(/^#/, "");
+    if (!hash) return;
+    document.documentElement.setAttribute("data-cc-psfree", hash);
+    document.dispatchEvent(new CustomEvent("cc-psfree-handoff", { detail: hash }));
+    window.dispatchEvent(new CustomEvent("cc-psfree-handoff", { detail: hash }));
+  } catch {
+    /* fragment handoff remains the fallback */
+  }
+}
+
 function handleCartAll() {
   const data = state.lastResult;
   const items = data?.items || [];
   if (!items.length) return;
   const handoff = buildHandoffUrl(data);
+  publishHandoff(handoff.url);
   window.open(handoff.url, "_blank", "noopener,noreferrer");
   setStatus("copy-status", t("cartOpened", { count: handoff.count }), "ok");
 }
