@@ -54,11 +54,24 @@ test("handler rejects GET with 405 and handles OPTIONS preflight with CORS", asy
     end() { return this; },
   };
 
-  await handler({ method: "OPTIONS", headers: { origin: "https://consolecheat.com" } }, mockRes);
+  await handler({ method: "OPTIONS", headers: { origin: "https://psfree.consolecheat.com" } }, mockRes);
   assert.equal(statusCode, 204);
   assert.equal(headers["Access-Control-Allow-Origin"], resolveAllowedOrigin());
 
   await handler({ method: "GET", headers: {} }, mockRes);
   assert.equal(statusCode, 405);
   assert.equal(body.error, "METHOD_NOT_ALLOWED");
+});
+
+test("default CORS origin is the psfree site when ALLOWED_ORIGIN is unset", () => {
+  const previous = process.env.ALLOWED_ORIGIN;
+  try {
+    delete process.env.ALLOWED_ORIGIN;
+    assert.equal(resolveAllowedOrigin(), "https://psfree.consolecheat.com");
+    process.env.ALLOWED_ORIGIN = "https://psfree.consolecheat.com/";
+    assert.equal(resolveAllowedOrigin(), "https://psfree.consolecheat.com");
+  } finally {
+    if (previous === undefined) delete process.env.ALLOWED_ORIGIN;
+    else process.env.ALLOWED_ORIGIN = previous;
+  }
 });

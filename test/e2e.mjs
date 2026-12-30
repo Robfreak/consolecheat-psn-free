@@ -17,7 +17,7 @@ let payload = null;
 
 const mockReq = {
   method: "POST",
-  headers: { origin: "https://consolecheat.com" },
+  headers: { origin: "https://psfree.consolecheat.com" },
   body: { npsso },
 };
 

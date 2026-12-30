@@ -1,279 +1,183 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PSN Gratis-Artikel-Finder — consolecheat</title>
-    <meta
-      name="description"
-      content="Findet kostenlose PlayStation-Store-Artikel (Avatare, Designs, Gratis-Spiele), die deinem Account noch fehlen. 100 % kostenlos, inoffiziell, nicht von Sony."
-    />
+    <meta name="description" content="Findet kostenlose PlayStation-Store-Artikel (Avatare, Designs, Gratis-Spiele), die deinem Account noch fehlen. 100 % kostenlos, inoffiziell, nicht von Sony." />
     <meta name="theme-color" content="#07090e" />
     <meta name="color-scheme" content="dark light" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://psfree.consolecheat.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="consolecheat" />
+    <meta property="og:url" content="https://psfree.consolecheat.com/" />
+    <meta property="og:title" content="PSN Gratis-Artikel-Finder — consolecheat" />
+    <meta property="og:description" content="Findet kostenlose PlayStation-Store-Artikel (Avatare, Designs, Gratis-Spiele), die deinem Account noch fehlen. 100 % kostenlos, inoffiziell, nicht von Sony." />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:image" content="https://psfree.consolecheat.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PSN Gratis-Artikel-Finder — consolecheat" />
+    <meta name="twitter:description" content="Findet kostenlose PlayStation-Store-Artikel (Avatare, Designs, Gratis-Spiele), die deinem Account noch fehlen. 100 % kostenlos, inoffiziell, nicht von Sony." />
+    <meta name="twitter:image" content="https://psfree.consolecheat.com/og.jpg" />
+    <link rel="preload" as="image" href="./logo.png" />
+    <link rel="icon" type="image/png" href="./logo.png" />
     <script>
       (function () {
         try {
           var raw = localStorage.getItem("consolecheat-psn-free-v1");
-          var theme = null;
+          var theme = "dark";
           var lang = "de";
           if (raw) {
             var prefs = JSON.parse(raw);
-            if (prefs && (prefs.theme === "light" || prefs.theme === "dark")) {
-              theme = prefs.theme;
-            }
-            if (prefs && (prefs.lang === "de" || prefs.lang === "en")) {
-              lang = prefs.lang;
-            }
-          }
-          if (!theme) {
-            theme = window.matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark";
+            if (prefs && (prefs.theme === "light" || prefs.theme === "dark" || prefs.theme === "blue")) theme = prefs.theme;
+            if (prefs && (prefs.lang === "de" || prefs.lang === "en")) lang = prefs.lang;
           }
           document.documentElement.dataset.theme = theme;
           document.documentElement.lang = lang;
-          document.documentElement.style.colorScheme = theme;
+          document.documentElement.style.colorScheme = theme === "light" ? "light" : "dark";
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", theme === "light" ? "#f7f4ee" : "#07090e");
+          if (meta) meta.setAttribute("content", theme === "light" ? "#f7f4ee" : theme === "blue" ? "#050a14" : "#07090e");
         } catch (e) {
           document.documentElement.dataset.theme = "dark";
         }
       })();
     </script>
+    <link rel="stylesheet" href="./consolecheat.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
-    <div class="page">
-      <header class="topbar">
-        <a class="brand" href="#top" aria-label="consolecheat">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span>consolecheat</span>
-        </a>
-        <div class="topbar-actions">
-          <button
-            type="button"
-            id="lang-toggle"
-            class="btn btn-sm"
-            aria-label="Sprache wechseln"
-          >
-            EN
-          </button>
-          <button
-            type="button"
-            id="theme-toggle"
-            class="btn btn-sm"
-            aria-label="Erscheinungsbild wechseln"
-          >
-            Hell
-          </button>
-        </div>
-      </header>
-
-      <main id="top">
-        <section class="hero">
-          <p class="eyebrow" data-i18n="eyebrow">Werkzeug · PlayStation Store · Vorschau</p>
-          <h1 data-i18n="title">PSN Gratis-Artikel-Finder</h1>
-          <p class="lede" data-i18n="lede">
-            Listet alle kostenlosen Avatare, Designs und Gratis-Spiele deiner PlayStation-Region auf, die dein Account noch nicht besitzt — bereit für den automatischen Warenkorb-Abschluss per Browser-Script.
-          </p>
-          <div class="pill-row">
-            <span class="pill" data-i18n="pillFree">100 % kostenlos</span>
-            <span class="pill" data-i18n="pillNoStore">Kein Token-Speicher</span>
-            <span class="pill" data-i18n="pillUnofficial">Inoffiziell · Nicht von Sony</span>
-          </div>
-        </section>
-
-        <section class="panel warn-box" role="alert" aria-labelledby="warn-heading">
-          <h2 id="warn-heading" data-i18n="warnTitle">Wichtiger Sicherheitshinweis vor der Nutzung</h2>
-          <ul>
-            <li data-i18n="warnLogin">
-              <strong>NPSSO ist ein Account-Login-Token:</strong> Er verhält sich wie ein Passwort für deinen PlayStation-Account. Teile ihn niemals öffentlich.
-            </li>
-            <li data-i18n="warnTos">
-              <strong>Sperr-Risiko (Sony-Nutzungsbedingungen):</strong> Automatisiertes Abfragen oder Claimen von Store-Artikeln kann gegen Sonys Nutzungsbedingungen verstoßen und zu einer Account-Sperre führen.
-            </li>
-            <li data-i18n="warnThrowaway">
-              <strong>Empfehlung:</strong> Nutze nach Möglichkeit einen Zweit- oder Wegwerf-Account.
-            </li>
-            <li data-i18n="warnTransient">
-              <strong>Keine Speicherung:</strong> Dein NPSSO wird einmalig per HTTPS an unser Backend (<code>/api/free-items</code>) gesendet, sofort im Arbeitsspeicher für diese eine Abfrage genutzt und danach verworfen — keine Datenbank, keine Logs.
-            </li>
-          </ul>
-        </section>
-
-        <section class="panel form-panel" aria-labelledby="form-heading">
-          <div class="panel-head">
-            <h2 id="form-heading" data-i18n="formTitle">NPSSO eingeben</h2>
-            <a
-              class="linkish"
-              href="https://ca.account.sony.com/api/v1/ssocookie"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="getNpssoLink"
-            >
-              NPSSO bei Sony abrufen ↗
+  <body id="top">
+    <div class="night relative min-h-screen">
+      <div class="night-sky" aria-hidden="true"><span class="lamp"></span></div>
+      <div class="relative z-10">
+        <header class="sticky top-0 z-30 border-b border-line bg-bg/75 backdrop-blur-md">
+          <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+            <a href="./" class="flex min-w-0 items-center gap-3">
+              <img src="./logo.png" alt="" class="size-10 shrink-0 rounded-lg object-cover" />
+              <span class="truncate font-display text-lg font-semibold tracking-tight">consolecheat</span>
             </a>
-          </div>
-          <p class="hint" data-i18n="npssoHint">
-            Auf playstation.com einloggen, dann den Link oben öffnen und die 64 Zeichen zwischen den Anführungszeichen hinter <code>"npsso":</code> kopieren.
-          </p>
-
-          <form id="lookup-form" class="lookup-form" novalidate>
-            <label for="npsso-input" class="sr-only" data-i18n="npssoLabel">NPSSO-Token</label>
-            <div class="input-row">
-              <input
-                id="npsso-input"
-                name="npsso"
-                type="password"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-                inputmode="text"
-                placeholder="64-stelligen NPSSO-Token einfügen…"
-                data-i18n-placeholder="npssoPlaceholder"
-                required
-              />
-              <button
-                type="button"
-                id="toggle-visibility"
-                class="btn"
-                aria-pressed="false"
-                data-i18n="showToken"
-              >
-                Anzeigen
-              </button>
+            <nav class="header-nav flex items-center gap-4 text-sm" aria-label="Navigation" data-i18n-aria="navLabel">
+              <a href="https://consolecheat.com/" class="text-steel underline-offset-4 hover:underline" data-i18n="navHome">Alle Tools</a>
+              <a href="#lookup" class="text-steel underline-offset-4 hover:underline" data-i18n="formTitle">NPSSO eingeben</a>
+              <a href="#next-step" class="text-steel underline-offset-4 hover:underline" data-i18n="stepsNav">Nächster Schritt</a>
+            </nav>
+            <div class="flex items-center gap-2">
+              <a href="mailto:support@consolecheat.com" class="btn opt inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-medium text-fg support-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 text-steel" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>Support
+              </a>
+              <label class="sr-only" for="lang" data-i18n="language">Sprache</label>
+              <select id="lang" class="h-11 w-28 rounded-lg border border-line bg-surface px-2 text-sm text-fg sm:w-36">
+                <option value="en">English</option>
+                <option value="de" selected>Deutsch</option>
+              </select>
+              <div class="relative" id="theme-root">
+                <button type="button" id="theme-toggle" aria-expanded="false" aria-haspopup="menu" aria-controls="theme-menu" class="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-medium text-fg">
+                  <span class="size-3.5 shrink-0 rounded-full border border-line" style="background:#121826"></span>Dunkel
+                </button>
+                <div id="theme-menu" role="menu" class="panel absolute end-0 z-50 mt-2 min-w-40 rounded-xl p-1" hidden></div>
+              </div>
             </div>
-            <div class="action-row">
-              <button type="submit" id="submit-btn" class="btn btn-primary" data-i18n="submitBtn">
-                Gratis-Artikel finden
-              </button>
-              <button type="button" id="clear-btn" class="btn" data-i18n="clearBtn">
-                Leeren
-              </button>
+          </div>
+        </header>
+
+        <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+          <p class="arrive eyebrow text-xs font-medium uppercase text-steel" data-i18n="eyebrow">PSN-Werkzeuge · im Browser</p>
+          <h1 class="arrive display-title mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight sm:text-6xl" style="animation-delay:80ms" data-i18n="title">PSN Gratis-Artikel-Finder</h1>
+          <p class="arrive mt-5 max-w-2xl text-lg leading-relaxed text-muted" style="animation-delay:160ms" data-i18n="lede">Listet alle kostenlosen Avatare, Designs und Gratis-Spiele deiner PlayStation-Region auf, die dein Account noch nicht besitzt — bereit für den automatischen Warenkorb-Abschluss per Browser-Script.</p>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <p class="claim panel rounded-xl px-4 py-4 ps-6 text-base font-medium leading-relaxed text-fg" data-i18n="claimFree">Komplett kostenlos. Auf dieser Seite kostet nichts Geld.</p>
+            <p class="claim panel rounded-xl px-4 py-4 ps-6 text-base font-medium leading-relaxed text-fg" data-i18n="claimPrivate">Dein NPSSO wird nur vorübergehend verarbeitet und nicht gespeichert.</p>
+          </div>
+          <p class="mt-4 text-sm text-subtle" data-i18n="pillUnofficial">Inoffiziell · Nicht von Sony</p>
+
+          <section class="panel mt-4 rounded-xl p-5 sm:p-6 scroll-mt-28 warn-box first-section" role="note" aria-labelledby="warn-heading">
+            <h2 id="warn-heading" class="font-display text-2xl font-semibold tracking-tight" data-i18n="warnTitle">Wichtiger Sicherheitshinweis vor der Nutzung</h2>
+            <ul class="mt-4 text-muted">
+              <li data-i18n="warnLogin"><strong>NPSSO ist ein Account-Login-Token:</strong> Er verhält sich wie ein Passwort für deinen PlayStation-Account. Teile ihn niemals öffentlich.</li>
+              <li data-i18n="warnTos"><strong>Sperr-Risiko (Sony-Nutzungsbedingungen):</strong> Automatisiertes Abfragen oder Claimen von Store-Artikeln kann gegen Sonys Nutzungsbedingungen verstoßen und zu einer Account-Sperre führen.</li>
+              <li data-i18n="warnThrowaway"><strong>Empfehlung:</strong> Nutze nach Möglichkeit einen Zweit- oder Wegwerf-Account.</li>
+              <li data-i18n="warnTransient"><strong>Keine Speicherung:</strong> Dein NPSSO wird einmalig per HTTPS an unser Backend (<code>/api/free-items</code>) gesendet, sofort im Arbeitsspeicher für diese eine Abfrage genutzt und danach verworfen — keine Datenbank, keine Logs.</li>
+            </ul>
+          </section>
+
+          <section id="lookup" class="panel mt-4 rounded-xl p-5 sm:p-6 scroll-mt-28" aria-labelledby="form-heading">
+            <div class="panel-head">
+              <h2 id="form-heading" class="font-display text-2xl font-semibold tracking-tight" data-i18n="formTitle">NPSSO eingeben</h2>
+              <a href="https://ca.account.sony.com/api/v1/ssocookie" target="_blank" rel="noopener noreferrer" class="text-steel underline-offset-4 hover:underline" data-i18n="getNpssoLink">NPSSO bei Sony abrufen ↗</a>
             </div>
-          </form>
+            <p class="mt-3 text-muted leading-relaxed" data-i18n="npssoHint">Auf playstation.com einloggen, dann den Link oben öffnen und die 64 Zeichen zwischen den Anführungszeichen hinter <code>"npsso":</code> kopieren.</p>
+            <form id="lookup-form" class="lookup-form mt-5" method="post" action="/api/free-items" novalidate>
+              <label for="npsso-input" class="sr-only" data-i18n="npssoLabel">NPSSO-Token</label>
+              <div class="input-row">
+                <input id="npsso-input" name="npsso" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" placeholder="64-stelligen NPSSO-Token einfügen…" data-i18n-placeholder="npssoPlaceholder" aria-describedby="token-note" class="h-11 rounded-lg border border-line bg-bg px-3 text-fg" required />
+                <button type="button" id="toggle-visibility" aria-pressed="false" class="btn opt inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-medium text-fg" data-i18n="showToken">Anzeigen</button>
+              </div>
+              <div class="token-preferences">
+                <p id="token-note" class="text-sm leading-relaxed text-muted" data-i18n="tokenNote">Der NPSSO-Token wird nur für diese Abfrage <strong>vorübergehend</strong> verarbeitet, nicht gespeichert und danach verworfen. Deine Sprache und dein Design liegen lokal unter <code>consolecheat-psn-free-v1</code>.</p>
+                <button type="button" id="reset-prefs-btn" class="linkish text-steel underline-offset-4 hover:underline" data-i18n="resetPrefsBtn">Einstellungen zurücksetzen</button>
+              </div>
+              <p id="prefs-status" class="status" role="status" aria-live="polite"></p>
+              <div class="action-row">
+                <button type="submit" id="submit-btn" class="btn btn-primary cta opt inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg" data-i18n="submitBtn">Gratis-Artikel finden</button>
+                <button type="button" id="clear-btn" class="btn opt inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-medium text-fg" data-i18n="clearBtn">Leeren</button>
+              </div>
+            </form>
+            <p id="status-line" class="status" role="status" aria-live="polite"></p>
+          </section>
 
-          <p id="status-line" class="status" role="status" aria-live="polite"></p>
-        </section>
-
-        <section id="results-section" class="panel results-panel" hidden aria-labelledby="results-heading">
-          <div class="results-head">
-            <div>
-              <h2 id="results-heading" data-i18n="resultsTitle">Fehlende Gratis-Artikel</h2>
-              <p id="results-meta" class="meta"></p>
+          <section id="results-section" class="panel mt-4 rounded-xl p-5 sm:p-6 scroll-mt-28" hidden aria-labelledby="results-heading">
+            <div class="results-head">
+              <div>
+                <h2 id="results-heading" class="font-display text-2xl font-semibold tracking-tight" data-i18n="resultsTitle">Fehlende Gratis-Artikel</h2>
+                <p id="results-meta" class="meta mt-2 text-muted"></p>
+              </div>
+              <button type="button" id="copy-all-btn" class="btn btn-primary cta opt inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg" data-i18n="copyAllBtn">Alle Store-Links kopieren</button>
             </div>
-            <button type="button" id="copy-all-btn" class="btn btn-primary" data-i18n="copyAllBtn">
-              Alle Store-Links kopieren
-            </button>
+            <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+            <div id="results-groups" class="results-groups"></div>
+          </section>
+
+          <section id="next-step" class="panel mt-4 rounded-xl p-5 sm:p-6 scroll-mt-28" aria-labelledby="steps-heading">
+            <h2 id="steps-heading" class="font-display text-2xl font-semibold tracking-tight" data-i18n="stepsTitle">Nächster Schritt: Abschluss in 10er-Paketen</h2>
+            <p class="mt-3 text-muted leading-relaxed" data-i18n="stepsIntro">Der PlayStation Store erlaubt höchstens 10 Artikel gleichzeitig im Warenkorb und blockiert reine Server-Checkouts. Deshalb läuft der Abschluss direkt in deinem Browser:</p>
+            <ol class="steps-list mt-4 grid gap-3 sm:grid-cols-3">
+              <li class="rounded-lg bg-raised px-3 py-3 text-sm leading-snug text-fg" data-i18n="step1">Installiere das Userscript <strong>psn-free-checkout</strong> in Tampermonkey: <a href="https://github.com/Robfreak/psn-free-checkout" target="_blank" rel="noopener noreferrer">Robfreak/psn-free-checkout ↗</a></li>
+              <li class="rounded-lg bg-raised px-3 py-3 text-sm leading-snug text-fg" data-i18n="step2">Öffne die gefundenen Store-Links (oder kopiere sie mit „Alle Store-Links kopieren“) und lege bis zu 10 kostenlose Artikel in den Warenkorb.</li>
+              <li class="rounded-lg bg-raised px-3 py-3 text-sm leading-snug text-fg" data-i18n="step3">Das Userscript prüft, dass jeder Artikel 0,00 € kostet, bestätigt den Hinweis und schließt den Warenkorb automatisch ab — danach geht es mit den nächsten 10 weiter.</li>
+            </ol>
+          </section>
+
+          <section class="mt-14 scroll-mt-28" aria-labelledby="tools-heading">
+            <h2 id="tools-heading" class="font-display text-2xl font-semibold tracking-tight" data-i18n="toolsHeading">Weitere Werkzeuge</h2>
+            <nav class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Werkzeuge" data-i18n-aria="navTools">
+              <a href="https://avatar.consolecheat.com/" class="text-steel underline-offset-4 hover:underline">Avatar Adder</a>
+              <a href="https://free.consolecheat.com/" class="text-steel underline-offset-4 hover:underline">Free PS Games</a>
+              <a href="https://title-id-finder.consolecheat.com/" class="text-steel underline-offset-4 hover:underline">Title ID Finder</a>
+            </nav>
+            <nav class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm" id="tools-nav" aria-labelledby="tools-heading"></nav>
+          </section>
+        </main>
+
+        <footer class="mt-8 border-t border-line">
+          <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm leading-relaxed text-subtle sm:flex-row sm:items-end sm:justify-between sm:px-6">
+            <div class="flex max-w-2xl flex-col gap-2">
+              <p class="font-display text-base font-semibold text-fg">consolecheat</p>
+              <p class="text-fg" data-i18n="footerFree">Komplett kostenlos. Auf dieser Seite kostet nichts Geld.</p>
+              <p data-i18n="footerPrivate">Keine sensiblen Daten werden gespeichert. Der NPSSO-Token wird nur für die Abfrage verwendet und danach verworfen.</p>
+              <p data-i18n="footerSony">Bezahlt wird bei PSN. Diese Seite ist nicht Sony.</p>
+              <p><a href="mailto:support@consolecheat.com" class="text-steel underline-offset-4 hover:underline">Support: support@consolecheat.com</a></p>
+            </div>
+            <nav class="flex flex-col gap-2" aria-label="Rechtliches" data-i18n-aria="legalLabel">
+              <a href="https://consolecheat.com/impressum" class="text-steel underline-offset-4 hover:underline" data-i18n="impressumLink">Impressum</a>
+              <a href="https://consolecheat.com/agb" class="text-steel underline-offset-4 hover:underline" data-i18n="agbLink">AGB</a>
+              <a href="https://consolecheat.com/datenschutz" class="text-steel underline-offset-4 hover:underline" data-i18n="privacyLink">Datenschutz</a>
+              <a href="https://consolecheat.com/tos" class="text-steel underline-offset-4 hover:underline" data-i18n="tosLink">Nutzungsbedingungen</a>
+            </nav>
           </div>
-          <p id="copy-status" class="status" role="status" aria-live="polite"></p>
-          <div id="results-groups" class="results-groups"></div>
-        </section>
-
-        <section class="panel steps-panel" aria-labelledby="steps-heading">
-          <h2 id="steps-heading" data-i18n="stepsTitle">Nächster Schritt: Abschluss in 10er-Paketen</h2>
-          <p data-i18n="stepsIntro">
-            Der PlayStation Store erlaubt höchstens 10 Artikel gleichzeitig im Warenkorb und blockiert reine Server-Checkouts. Deshalb läuft der Abschluss direkt in deinem Browser:
-          </p>
-          <ol class="steps-list">
-            <li data-i18n="step1">
-              Installiere das Userscript <strong>psn-free-checkout</strong> in Tampermonkey:
-              <a
-                href="https://github.com/Robfreak/psn-free-checkout"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Robfreak/psn-free-checkout ↗</a>
-            </li>
-            <li data-i18n="step2">
-              Öffne die gefundenen Store-Links (oder kopiere sie mit „Alle Store-Links kopieren“) und lege bis zu 10 kostenlose Artikel in den Warenkorb.
-            </li>
-            <li data-i18n="step3">
-              Das Userscript prüft, dass jeder Artikel 0,00 € kostet, bestätigt den Hinweis und schließt den Warenkorb automatisch ab — danach geht es mit den nächsten 10 weiter.
-            </li>
-          </ol>
-        </section>
-
-        <section id="datenschutz" class="panel legal-panel" aria-labelledby="privacy-heading">
-          <h2 id="privacy-heading" data-i18n="privacyTitle">Datenschutzerklärung</h2>
-          <p data-i18n="privacyLead">
-            Diese Seite verarbeitet Daten nur so weit, wie es für die von dir gestartete Abfrage und den technischen Betrieb nötig ist.
-          </p>
-
-          <h3 data-i18n="privacyNpssoTitle">1. Vorübergehende Verarbeitung des NPSSO-Tokens</h3>
-          <p data-i18n="privacyNpssoBody">
-            Wenn du einen NPSSO-Token eingibst und „Gratis-Artikel finden“ klickst, wird der Token per HTTPS an unseren Endpunkt <code>/api/free-items</code> übermittelt. Das Backend tauscht ihn im Arbeitsspeicher gegen ein kurzlebiges PlayStation-Zugriffstoken, ermittelt Region, Online-ID sowie bereits besessene Inhalte über Sonys Schnittstellen und liefert die Liste fehlender Gratis-Artikel zurück. Weder der NPSSO-Token noch Zugangs- oder Accountdaten werden gespeichert, geloggt oder in einer Datenbank abgelegt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der technischen Bereitstellung der von dir angeforderten Abfrage).
-          </p>
-
-          <h3 data-i18n="privacyStorageTitle">2. Lokaler Speicher (localStorage)</h3>
-          <p data-i18n="privacyStorageBody">
-            Dieses Werkzeug speichert ausschließlich deine Sprach- und Design-Auswahl (Deutsch/Englisch, Hell/Dunkel) im Browser unter dem Schlüssel <code>consolecheat-psn-free-v1</code>. Der NPSSO-Token wird niemals im localStorage abgelegt.
-          </p>
-          <div class="action-row">
-            <button type="button" id="reset-prefs-btn" class="btn" data-i18n="resetPrefsBtn">
-              Einstellungen zurücksetzen
-            </button>
-          </div>
-          <p id="prefs-status" class="status" role="status" aria-live="polite"></p>
-
-          <h3 data-i18n="privacyHostTitle">3. Hosting &amp; Server-Logs</h3>
-          <p data-i18n="privacyHostBody">
-            Beim Aufruf der statischen Vorschau (GitHub Pages) bzw. der API-Funktion (Vercel) verarbeitet der jeweilige Hoster technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, Statuscode) zur Auslieferung und Absicherung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Diese Seite lädt keine externen Schriftarten, Tracker oder Werbeskripte von Drittanbietern.
-          </p>
-
-          <h3 data-i18n="privacyRightsTitle">4. Deine Rechte</h3>
-          <p data-i18n="privacyRightsBody">
-            Dir stehen die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde zu. Solange das Impressum nur Platzhalter enthält, ist hier noch kein produktiver Verantwortlicher benannt.
-          </p>
-        </section>
-      </main>
-
-      <footer class="footer">
-        <div class="footer-tools">
-          <h2 class="footer-heading" data-i18n="toolsHeading">Weitere Werkzeuge</h2>
-          <nav aria-label="Weitere Werkzeuge" id="tools-nav" class="tools-grid"></nav>
-        </div>
-        <div class="footer-bar">
-          <p class="footer-note" data-i18n="footerNote">
-            100 % kostenlos · Inoffizielles Werkzeug · Nicht von Sony Interactive Entertainment.
-          </p>
-          <div class="footer-links">
-            <a class="linkish" href="#datenschutz" data-i18n="privacyLink">Datenschutz</a>
-            <button type="button" id="imprint-btn" class="linkish" data-i18n="imprintLink">
-              Impressum
-            </button>
-          </div>
-        </div>
-      </footer>
-    </div>
-
-    <div id="imprint-backdrop" class="modal-backdrop" hidden>
-      <div
-        class="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="imprint-title"
-      >
-        <div class="modal-head">
-          <h2 id="imprint-title" data-i18n="imprintTitle">Impressum (Platzhalter)</h2>
-          <button type="button" id="imprint-close" class="btn btn-sm" data-i18n="closeBtn">
-            Schließen
-          </button>
-        </div>
-        <div class="modal-body">
-          <p data-i18n="imprintNote">
-            Vorschau-Version — vor dem öffentlichen Start auf consolecheat.com bitte mit den echten Betreiberdaten ausfüllen:
-          </p>
-          <p class="placeholder-block">
-            [Name / Betreiber]<br />
-            [Straße Hausnummer]<br />
-            [PLZ Ort, Land]<br />
-            E-Mail: [E-Mail-Adresse]
-          </p>
-        </div>
+        </footer>
       </div>
     </div>
-
     <script type="module" src="./app.js"></script>
   </body>
 </html>

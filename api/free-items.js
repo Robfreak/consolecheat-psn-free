@@ -3,10 +3,10 @@ import { PsnApiError, findUnownedFreeItems } from "../lib/psn.js";
 /**
  * CORS configuration:
  * Set ALLOWED_ORIGIN in Vercel Project Settings -> Environment Variables
- * (e.g. "https://consolecheat.com" or "https://free.consolecheat.com").
+ * ("https://psfree.consolecheat.com"). Lennart: this is the frontend domain; frontend and API are served same-origin.
  * Only this exact origin is allowed to call /api/free-items from a browser.
  */
-const DEFAULT_ALLOWED_ORIGIN = "https://consolecheat.com";
+const DEFAULT_ALLOWED_ORIGIN = "https://psfree.consolecheat.com";
 
 export function resolveAllowedOrigin() {
   const configured = process.env.ALLOWED_ORIGIN;
@@ -19,7 +19,7 @@ export function resolveAllowedOrigin() {
 /**
  * RATE LIMITING NOTE (REQUIRED BEFORE PUBLIC LAUNCH):
  * This function calls Sony's OAuth and PlayStation Store endpoints per request.
- * Before exposing it publicly on consolecheat.com, add per-IP rate limiting
+ * Before exposing it publicly on psfree.consolecheat.com, add per-IP rate limiting
  * (e.g. Vercel Firewall WAF rate-limit rule on /api/free-items, or Upstash
  * Redis @upstash/ratelimit: ~5 requests / 10 minutes per IP) to prevent abuse
  * and avoid Sony 429 blocks on the Vercel egress IPs.
